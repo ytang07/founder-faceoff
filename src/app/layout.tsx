@@ -24,6 +24,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Favicon links */}
+        <link rel="apple-touch-icon" sizes="180x180" href="/purple_founder_faceoff.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/purple_founder_faceoff.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/purple_founder_faceoff.png" />
+        <link rel="shortcut icon" href="/purple_founder_faceoff.png" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

@@ -61,15 +61,15 @@ const Startups: React.FC = () => {
                   href={startup.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex flex-col items-center justify-center p-4 border border-purple-300 dark:border-purple-600 rounded-lg bg-purple-50 dark:bg-purple-700 h-32 no-underline hover:bg-purple-100 dark:hover:bg-purple-800 transition-colors duration-300"
+                  className="flex flex-col items-center justify-center p-4 border border-purple-300 dark:border-purple-600 rounded-lg bg-purple-50 dark:bg-purple-700 h-40 no-underline hover:bg-purple-100 dark:hover:bg-purple-800 transition-colors duration-300"
                 >
                   {/* Using next/image Image component */}
                   <Image
-                    className="w-32 h-32 mx-auto rounded-full" // Keep existing classes
+                    className="w-24 h-24 mx-auto rounded-lg" // Changed to w-24 h-24 and rounded-lg
                     src={startup.imageUrl || 'https://via.placeholder.com/150'} // Ensure src is always a valid string
                     alt={startup.name}
-                    width={128} // Set width explicitly (w-32 corresponds to 128px)
-                    height={128} // Set height explicitly (h-32 corresponds to 128px)
+                    width={96} // Set width explicitly (w-24 corresponds to 96px)
+                    height={96} // Set height explicitly (h-24 corresponds to 96px)
                     objectFit="contain" // Use contain as it was previously specified
                   />
                   <p className="text-sm text-purple-600 dark:text-purple-300 mt-2">{startup.name}</p>
@@ -77,15 +77,15 @@ const Startups: React.FC = () => {
               ) : (
                 <div
                   key={index}
-                  className="flex flex-col items-center justify-center p-4 border border-purple-300 dark:border-purple-600 rounded-lg bg-purple-50 dark:bg-purple-700 h-32"
+                  className="flex flex-col items-center justify-center p-4 border border-purple-300 dark:border-purple-600 rounded-lg bg-purple-50 dark:bg-purple-700 h-40"
                 >
                   {/* Using next/image Image component */}
                   <Image
-                    className="w-32 h-32 mx-auto rounded-full" // Keep existing classes
+                    className="w-24 h-24 mx-auto rounded-lg" // Changed to w-24 h-24 and rounded-lg
                     src={startup.imageUrl || 'https://via.placeholder.com/150'} // Ensure src is always a valid string
                     alt={startup.name}
-                    width={128} // Set width explicitly (w-32 corresponds to 128px)
-                    height={128} // Set height explicitly (h-32 corresponds to 128px)
+                    width={96} // Set width explicitly (w-24 corresponds to 96px)
+                    height={96} // Set height explicitly (h-24 corresponds to 96px)
                     objectFit="contain" // Use contain as it was previously specified
                   />
                   <p className="text-sm text-purple-600 dark:text-purple-300 mt-2">{startup.name}</p>
