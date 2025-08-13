@@ -1,0 +1,97 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+// Removed: import Image from 'next/image';
+// Removed: import { getStartups } from '../lib/notion';
+
+// Define the type for a startup
+interface Startup {
+  name: string;
+  imageUrl: string;
+  websiteUrl: string | null; // Added for website link
+}
+
+const Startups: React.FC = () => {
+  const [startups, setStartups] = useState<Startup[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    const fetchStartups = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch('/api/startups');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data: Startup[] = await response.json();
+        
+        // Log startups with missing or invalid image URLs
+        data.forEach(startup => {
+          if (!startup.imageUrl) {
+            console.log('Startup Image URL is missing or invalid:', startup.name, startup.imageUrl);
+          }
+        });
+
+        setStartups(data);
+      } catch (error) {
+        console.error('Error fetching startups:', error);
+        // Handle error state if needed, e.g., set an error message
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchStartups();
+  }, []);
+
+  return (
+    <section className="py-16 px-8 bg-[var(--background)] dark:bg-[var(--background)] text-center">
+      <h2 className="text-4xl font-bold text-[var(--foreground)] dark:text-[var(--foreground)] mb-12">
+        The 32 Contenders
+      </h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-8">
+        {loading ? (
+          <p>Loading Startups...</p>
+        ) : startups.length > 0 ? (
+          startups.map((startup, index) => (
+              // Conditionally wrap the startup block in a link if websiteUrl exists
+              startup.websiteUrl ? (
+                <a
+                  key={index}
+                  href={startup.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col items-center justify-center p-4 border border-purple-300 dark:border-purple-600 rounded-lg bg-purple-50 dark:bg-purple-700 h-32 no-underline hover:bg-purple-100 dark:hover:bg-purple-800 transition-colors duration-300"
+                >
+                  {/* Using standard img tag for better compatibility */}
+                  <img
+                    className="w-32 h-32 mx-auto rounded-full" // Adjusted class names to match Judges.tsx
+                    src={startup.imageUrl || 'https://via.placeholder.com/150'} // Ensure src is always a valid string
+                    alt={startup.name}
+                  />
+                  <p className="text-sm text-purple-600 dark:text-purple-300 mt-2">{startup.name}</p>
+                </a>
+              ) : (
+                <div
+                  key={index}
+                  className="flex flex-col items-center justify-center p-4 border border-purple-300 dark:border-purple-600 rounded-lg bg-purple-50 dark:bg-purple-700 h-32"
+                >
+                  {/* Using standard img tag for better compatibility */}
+                  <img
+                    className="w-32 h-32 mx-auto rounded-full" // Adjusted class names to match Judges.tsx
+                    src={startup.imageUrl || 'https://via.placeholder.com/150'} // Ensure src is always a valid string
+                    alt={startup.name}
+                  />
+                  <p className="text-sm text-purple-600 dark:text-purple-300 mt-2">{startup.name}</p>
+                </div>
+              )
+          ))
+        ) : (
+          <p>No startups found.</p>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export default Startups;
