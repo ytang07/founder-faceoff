@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-// Removed: import Image from 'next/image';
+import Image from 'next/image'; // Re-import Image
 // Removed: import { getStartups } from '../lib/notion';
 
 // Define the type for a startup
@@ -63,11 +63,14 @@ const Startups: React.FC = () => {
                   rel="noopener noreferrer"
                   className="flex flex-col items-center justify-center p-4 border border-purple-300 dark:border-purple-600 rounded-lg bg-purple-50 dark:bg-purple-700 h-32 no-underline hover:bg-purple-100 dark:hover:bg-purple-800 transition-colors duration-300"
                 >
-                  {/* Using standard img tag for better compatibility */}
-                  <img
-                    className="w-32 h-32 mx-auto rounded-full" // Adjusted class names to match Judges.tsx
+                  {/* Using next/image Image component */}
+                  <Image
+                    className="w-32 h-32 mx-auto rounded-full" // Keep existing classes
                     src={startup.imageUrl || 'https://via.placeholder.com/150'} // Ensure src is always a valid string
                     alt={startup.name}
+                    width={128} // Set width explicitly (w-32 corresponds to 128px)
+                    height={128} // Set height explicitly (h-32 corresponds to 128px)
+                    objectFit="contain" // Use contain as it was previously specified
                   />
                   <p className="text-sm text-purple-600 dark:text-purple-300 mt-2">{startup.name}</p>
                 </a>
@@ -76,11 +79,14 @@ const Startups: React.FC = () => {
                   key={index}
                   className="flex flex-col items-center justify-center p-4 border border-purple-300 dark:border-purple-600 rounded-lg bg-purple-50 dark:bg-purple-700 h-32"
                 >
-                  {/* Using standard img tag for better compatibility */}
-                  <img
-                    className="w-32 h-32 mx-auto rounded-full" // Adjusted class names to match Judges.tsx
+                  {/* Using next/image Image component */}
+                  <Image
+                    className="w-32 h-32 mx-auto rounded-full" // Keep existing classes
                     src={startup.imageUrl || 'https://via.placeholder.com/150'} // Ensure src is always a valid string
                     alt={startup.name}
+                    width={128} // Set width explicitly (w-32 corresponds to 128px)
+                    height={128} // Set height explicitly (h-32 corresponds to 128px)
+                    objectFit="contain" // Use contain as it was previously specified
                   />
                   <p className="text-sm text-purple-600 dark:text-purple-300 mt-2">{startup.name}</p>
                 </div>

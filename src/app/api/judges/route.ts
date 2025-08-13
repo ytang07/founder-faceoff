@@ -3,11 +3,6 @@ import { notion, PageObjectResponse } from '@/lib/notion'; // Import the initial
 
 const JUDGES_DB_ID = '24df1f4d9168802aa4bed90ddf89cf60';
 
-// Helper function to extract text from Notion's rich text objects
-const extractText = (richTextArray: any[]): string => {
-  return richTextArray.map((item: any) => item.plain_text).join('');
-};
-
 // Define the structure for a judge property
 interface JudgeProperties {
   Category: { multi_select: { name: string }[] | null }; // Corrected for multi_select

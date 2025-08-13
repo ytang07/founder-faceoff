@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image'; // Re-import Image
 // Removed: import { getJudges } from '../lib/notion';
 
 // Define the type for a judge
@@ -82,10 +83,13 @@ export default function Judges() {
           <div className="grid grid-cols-1 gap-8 mt-12 sm:grid-cols-2 lg:grid-cols-4">
             {currentJudges.map((judge, index) => (
               <div key={index} className="text-center">
-                <img
-                  className="w-32 h-32 mx-auto rounded-full"
+                <Image // Use next/image Image component
+                  className="w-32 h-32 mx-auto rounded-full" // Keep existing classes
                   src={judge.imageUrl}
                   alt={judge.name}
+                  width={128} // Set width explicitly (w-32 corresponds to 128px)
+                  height={128} // Set height explicitly (h-32 corresponds to 128px)
+                  objectFit="cover" // Use cover for circular images
                 />
                 <p className="mt-4 text-lg font-bold text-[var(--foreground)]">
                   {judge.name}

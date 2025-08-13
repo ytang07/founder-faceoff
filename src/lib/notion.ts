@@ -8,14 +8,14 @@ const notion = new Client({
 export type { PageObjectResponse }; // Export PageObjectResponse as a type
 export { notion }; // Export the initialized client
 
-const JUDGES_DB_ID = '24df1f4d9168802aa4bed90ddf89cf60';
 const SPONSORS_DB_ID = '24df1f4d91688043b0bcf5fdf5fe99b3';
-const STARTUPS_DB_ID = '24cf1f4d916880338a5ff14e40d1acec';
 
-// Helper function to extract text from Notion's rich text objects
-const extractText = (richTextArray: any[]): string => {
-  return richTextArray.map((item: any) => item.plain_text).join('');
-};
+// Define the structure for sponsor properties
+interface SponsorProperties {
+  Name: { title: Array<{ plain_text: string }> };
+  SponsorshipLevel: { select: { name: string } | null };
+  Logo: { files: Array<{ file: { url: string } }> };
+}
 
 // Function to fetch sponsors data
 export const getSponsors = async (): Promise<Array<{ name: string; sponsorshipLevel: string | undefined; logoUrl: string }>> => {
@@ -24,11 +24,16 @@ export const getSponsors = async (): Promise<Array<{ name: string; sponsorshipLe
       database_id: SPONSORS_DB_ID,
     });
 
-    const sponsors = response.results.map((page: any) => {
-      const properties = page.properties;
-      const name = properties.Name?.['title']?.[0]?.plain_text;
-      const sponsorshipLevel = properties.SponsorshipLevel?.['select']?.name;
-      const logoUrl = properties.Logo?.['files']?.[0]?.['file']?.url; // Assuming a 'Logo' property
+    // Filter results to ensure we only process PageObjectResponse
+    const pageObjects = response.results.filter(
+      (page): page is PageObjectResponse => 'properties' in page
+    );
+
+    const sponsors = pageObjects.map((page: PageObjectResponse) => { // Use PageObjectResponse type
+      const properties = page.properties as unknown as SponsorProperties; // Type assertion for properties
+      const name = properties.Name?.title?.[0]?.plain_text;
+      const sponsorshipLevel = properties.SponsorshipLevel?.select?.name;
+      const logoUrl = properties.Logo?.files?.[0]?.file?.url; // Assuming a 'Logo' property
 
       return {
         name,
