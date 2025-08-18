@@ -1,14 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image'; // Re-import Image
-// Removed: import { getStartups } from '../lib/notion';
+import Image from 'next/image'; 
 
 // Define the type for a startup
 interface Startup {
   name: string;
   imageUrl: string;
-  websiteUrl: string | null; // Added for website link
+  websiteUrl: string | null; 
 }
 
 const Startups: React.FC = () => {
