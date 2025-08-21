@@ -60,7 +60,7 @@ const Startups: React.FC = () => {
                   href={startup.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex flex-col items-center justify-center p-4 border border-purple-300 dark:border-purple-600 rounded-lg bg-purple-50 dark:bg-purple-700 h-40 no-underline hover:bg-purple-100 dark:hover:bg-purple-800 transition-colors duration-300"
+                  className="flex flex-col items-center justify-center p-4 border border-[var(--purple-border)] dark:border-[var(--purple-border)] rounded-lg bg-[var(--purple-light)] dark:bg-[var(--primary-purple)] h-40 no-underline hover:bg-[var(--purple-light)] dark:hover:bg-[var(--purple-hover)] transition-colors duration-300"
                 >
                   {/* Using next/image Image component */}
                   <Image
@@ -76,7 +76,7 @@ const Startups: React.FC = () => {
               ) : (
                 <div
                   key={index}
-                  className="flex flex-col items-center justify-center p-4 border border-purple-300 dark:border-purple-600 rounded-lg bg-purple-50 dark:bg-purple-700 h-40"
+                  className="flex flex-col items-center justify-center p-4 border border-[var(--purple-border)] dark:border-[var(--purple-border)] rounded-lg bg-[var(--purple-light)] dark:bg-[var(--primary-purple)] h-40"
                 >
                   {/* Using next/image Image component */}
                   <Image
@@ -87,7 +87,7 @@ const Startups: React.FC = () => {
                     height={96} // Set height explicitly (h-24 corresponds to 96px)
                     objectFit="contain" // Use contain as it was previously specified
                   />
-                  <p className="text-sm text-purple-600 dark:text-purple-300 mt-2">{startup.name}</p>
+                  <p className="text-sm text-[var(--purple-text)] dark:text-[var(--purple-text)] mt-2">{startup.name}</p>
                 </div>
               )
           ))

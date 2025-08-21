@@ -6,8 +6,8 @@ const Calendar: React.FC = () => {
       <h2 className="text-4xl font-bold text-[var(--foreground)] dark:text-[var(--foreground)] mb-12">
         Event Calendar
       </h2>
-      <div className="flex justify-center items-center h-96 border-2 border-purple-300 dark:border-purple-600 rounded-lg bg-purple-50 dark:bg-purple-700">
-        <p className="text-xl text-purple-600 dark:text-purple-300">Calendar details coming soon!</p>
+      <div className="flex justify-center items-center h-96 border-2 border-[var(--purple-border)] dark:border-[var(--purple-border)] rounded-lg bg-[var(--purple-light)] dark:bg-[var(--primary-purple)]">
+        <p className="text-xl text-[var(--purple-text)] dark:text-[var(--purple-text)]">Calendar details coming soon!</p>
       </div>
     </section>
   );

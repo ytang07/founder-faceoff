@@ -68,7 +68,7 @@ export default function Judges() {
                 className={`px-4 py-2 text-sm font-medium rounded-md ${
                   activeTab === tabName
                     ? 'bg-[var(--foreground)] text-[var(--background)]'
-                    : 'text-[var(--foreground)] hover:bg-gray-700'
+                    : 'text-[var(--foreground)] hover:bg-[var(--purple-hover)]'
                 }`}
               >
                 {tabName}

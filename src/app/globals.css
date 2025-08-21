@@ -3,19 +3,23 @@
 :root {
   --background: #420069;
   --foreground: #ffffff;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --primary-purple: #420069; /* Your brand color */
+  --purple-light: #e9d5ff; /* A lighter shade for backgrounds */
+  --purple-border: #c084fc; /* A shade for borders */
+  --purple-hover: #9333ea; /* A shade for hover states */
+  --purple-text: #9333ea; /* A shade for text */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    /* You might want to adjust dark mode colors too, or keep them consistent */
+    --primary-purple: #420069; 
+    --purple-light: #3b0754; /* Darker light purple for dark mode */
+    --purple-border: #a78bfa; /* Darker border purple */
+    --purple-hover: #c084fc; /* Darker hover purple */
+    --purple-text: #c084fc; /* Darker text purple */
   }
 }
 

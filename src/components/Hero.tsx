@@ -9,6 +9,9 @@ const Hero: React.FC = () => {
       <p className="text-xl md:text-2xl text-gray-700 dark:text-gray-300">
         The ultimate startup pitch contest.
       </p>
+      <a href="https://forms.gle/3LxrFssYh3Nk7R1JA" className="mt-4 px-6 py-3 bg-[var(--primary-purple)] text-white font-semibold rounded-lg shadow-md hover:bg-[var(--purple-hover)] focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-75">
+        Apply Now
+      </a>
     </section>
   );
 };
